@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ThreatMail — AI Email Threat &amp; Spam Detector</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2322d3ee'/%3E%3Cstop offset='1' stop-color='%23a78bfa'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M32 4 56 12v18c0 16-10 25-24 30C18 55 8 46 8 30V12z' fill='url(%23g)'/%3E%3Cpath d='M20 24h24v16H20z' fill='%230b1020'/%3E%3Cpath d='M20 25l12 9 12-9' stroke='%23fff' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;color:#e8ecff;background:radial-gradient(900px 500px at 15% -10%,#164e63,transparent),radial-gradient(800px 500px at 95% 0,#4c1d95,transparent),#070b18;min-height:100vh}
+.wrap{max-width:1180px;margin:auto;padding:28px 20px 50px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{display:flex;gap:14px;align-items:center}.shield{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:linear-gradient(135deg,#22d3ee,#a78bfa);box-shadow:0 12px 30px #22d3ee44}
+h1{margin:0;font-size:34px;letter-spacing:-.5px}h1 span{background:linear-gradient(90deg,#22d3ee,#a78bfa);-webkit-background-clip:text;color:transparent}
+.sub{color:#aab3d6;margin-top:4px}.pill{border:1px solid #ffffff2a;background:#ffffff12;padding:8px 14px;border-radius:999px;font-size:13px}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;margin-top:24px}@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:#ffffff0d;border:1px solid #ffffff1f;border-radius:22px;padding:22px;backdrop-filter:blur(12px);box-shadow:0 20px 50px #0006}
+label{font-size:13px;color:#aab3d6;display:block;margin:14px 0 6px}
+input,textarea{width:100%;background:#0b1020cc;border:1px solid #ffffff26;color:#fff;border-radius:14px;padding:13px 14px;font:inherit;outline:none}input:focus,textarea:focus{border-color:#22d3ee}
+textarea{min-height:170px;resize:vertical;line-height:1.55}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:600px){.row{grid-template-columns:1fr}}
+.btn{margin-top:18px;width:100%;border:0;border-radius:15px;padding:15px;font-weight:800;font-size:16px;color:#07111f;background:linear-gradient(90deg,#22d3ee,#a78bfa);cursor:pointer}
+.samples{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.samples button{background:#ffffff12;color:#e8ecff;border:1px solid #ffffff2a;border-radius:999px;padding:8px 13px;cursor:pointer}
+.verdict{font-size:30px;font-weight:900;text-transform:capitalize}.safe{color:#34d399}.spam{color:#fbbf24}.phishing{color:#fb7185}
+.gauge{height:14px;background:#ffffff1a;border-radius:99px;overflow:hidden;margin:10px 0}.gauge i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#34d399,#fbbf24,#fb7185);transition:width .8s}
+.prob{display:grid;grid-template-columns:90px 1fr 52px;gap:10px;align-items:center;margin:9px 0;font-size:14px;text-transform:capitalize}
+.bar{height:9px;background:#ffffff18;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%}
+mark{background:#fb718555;color:#ffe4e6;padding:1px 4px;border-radius:5px}
+.highlight{background:#0b1020aa;border:1px solid #ffffff1c;border-radius:14px;padding:14px;line-height:1.7;white-space:pre-wrap;word-break:break-word}
+.signal{display:flex;justify-content:space-between;gap:10px;background:#ffffff0a;border:1px solid #ffffff17;border-radius:12px;padding:10px 12px;margin:8px 0;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}@media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:#ffffff0d;border:1px solid #ffffff1f;border-radius:18px;padding:17px}.stat b{font-size:28px;display:block}.stat span{color:#aab3d6;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:10px 8px;border-bottom:1px solid #ffffff14;text-align:left}th{color:#aab3d6}
+.badge{padding:4px 10px;border-radius:999px;font-weight:700;text-transform:capitalize;background:#ffffff14}
+a{color:#67e8f9}.muted{color:#aab3d6}.chart{display:flex;align-items:end;gap:10px;height:110px;margin-top:14px}.col{flex:1;text-align:center;font-size:11px;color:#aab3d6}.col i{display:block;margin:0 auto 6px;width:70%;border-radius:8px 8px 3px 3px;background:linear-gradient(#22d3ee,#a78bfa);min-height:5px}
+</style></head><body><div class="wrap">
+<header><div class="logo"><div class="shield">🛡️</div><div><h1>Threat<span>Mail</span></h1><div class="sub">AI-powered email threat &amp; spam detector</div></div></div>
+<div class="pill">TF-IDF + Logistic Regression · {{ metrics.accuracy }}% test accuracy</div></header>
+
+<div class="stats" id="stats"></div>
+
+<div class="grid">
+<section class="card"><h2>Scan an email</h2>
+<div class="row"><div><label>Subject</label><input id="subject" placeholder="Email subject"></div>
+<div><label>Sender</label><input id="sender" placeholder="sender@example.com"></div></div>
+<label>Email body</label><textarea id="body" placeholder="Paste the email content here..."></textarea>
+<button class="btn" onclick="scan()">Scan for threats</button>
+<div class="samples"><span class="muted">Try a sample:</span>
+<button onclick="loadSample('phishing')">Phishing</button><button onclick="loadSample('spam')">Spam</button><button onclick="loadSample('safe')">Safe</button></div>
+<p class="muted" id="error"></p></section>
+
+<section class="card"><h2>Verdict</h2><div id="result"><p class="muted">Paste an email or load a sample. The model will classify it as safe, spam or phishing, score the threat, and highlight the suspicious phrases.</p></div></section>
+</div>
+
+<div class="grid">
+<section class="card"><h2>Scan history</h2><p><a href="/api/export.csv">Download CSV</a></p><div style="overflow:auto"><table><thead><tr><th>Subject</th><th>Verdict</th><th>Threat</th><th>Date</th></tr></thead><tbody id="history"></tbody></table></div></section>
+<section class="card"><h2>Model scoreboard</h2><p class="muted">Trained on {{ metrics.train_size }} emails. Tested on {{ metrics.test_size }} held-out emails.</p>
+<table><thead><tr><th>Class</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead><tbody>
+{% for name,m in metrics.per_class.items() %}<tr><td class="{{name}}" style="text-transform:capitalize;font-weight:700">{{name}}</td><td>{{m.precision}}%</td><td>{{m.recall}}%</td><td>{{m.f1}}%</td></tr>{% endfor %}
+</tbody></table><h3>Scans, last 7 days</h3><div class="chart" id="chart"></div></section>
+</div>
+</div>
+<script>
+const SAMPLES={{ samples|tojson }};
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function loadSample(k){const s=SAMPLES[k];subject.value=s.subject;sender.value=s.sender;body.value=s.body;scan();}
+async function scan(){
+ error.textContent='';
+ const r=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({subject:subject.value,sender:sender.value,body:body.value})});
+ const d=await r.json(); if(!r.ok){error.textContent=d.error;return;}
+ let text=esc(body.value);
+ d.phrases.forEach(p=>{text=text.replace(new RegExp('('+p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'),'<mark>$1</mark>')});
+ const colors={safe:'#34d399',spam:'#fbbf24',phishing:'#fb7185'};
+ result.innerHTML=`<div class="verdict ${d.verdict}">${d.verdict==='safe'?'✓ Safe':d.verdict==='spam'?'⚠ Spam':'⛔ Phishing'}</div>
+ <p>Threat score <b>${d.threat_score}/100</b> · ${d.band} risk</p><div class="gauge"><i style="width:${d.threat_score}%"></i></div>
+ ${Object.entries(d.probabilities).map(([k,v])=>`<div class="prob"><span>${k}</span><div class="bar"><i style="width:${v}%;background:${colors[k]}"></i></div><b>${v}%</b></div>`).join('')}
+ <p>${esc(d.action)}</p>${d.sender_note?`<p class="phishing">${esc(d.sender_note)}</p>`:''}
+ <h3>Why this verdict?</h3>${d.signals.length?d.signals.map(s=>`<div class="signal"><span>${esc(s.label)}</span><b>+${s.weight}</b></div>`).join(''):'<p class="muted">No suspicious signals found.</p>'}
+ <h3>Highlighted email</h3><div class="highlight">${text}</div>`;
+ loadDash();
+}
+async function loadDash(){
+ const d=await (await fetch('/api/dashboard')).json();
+ stats.innerHTML=[['Total scans',d.total],['Phishing caught',d.counts.phishing||0],['Spam caught',d.counts.spam||0],['Avg threat score',d.avg_threat]].map(x=>`<div class="stat"><b>${x[1]}</b><span>${x[0]}</span></div>`).join('');
+ history.innerHTML=d.history.map(h=>`<tr><td>${esc(h.subject)}</td><td><span class="badge ${h.verdict}">${h.verdict}</span></td><td>${h.threat_score}</td><td>${h.created_at.slice(0,10)}</td></tr>`).join('');
+ const max=Math.max(1,...d.days.map(x=>x.count));
+ chart.innerHTML=d.days.map(x=>`<div class="col"><i style="height:${8+x.count/max*82}px"></i>${x.day}<br>${x.count}</div>`).join('');
+}
+loadDash();
+</script></body></html>
